@@ -1,8 +1,14 @@
 #include <iostream>
-#include <unistd.h>
+// #include <unistd.h>
 #include <iomanip>
 #include "classes.hpp"
 #include "Colors.hpp"
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <unistd.h>
+#endif
 using namespace std;
 int main()
 {
@@ -57,8 +63,13 @@ int main()
                 s.findStudent();
                 break;
             case 2:
-                // Get information of every student
+// Get information of every student
+// system("xdg-open Student.txt");
+#ifdef _WIN32
+                system("start Student.txt");
+#else
                 system("xdg-open Student.txt");
+#endif
                 break;
             default:
                 cout << "Please enter a valid option...\n";
@@ -88,7 +99,12 @@ int main()
                 break;
 
             case 2:
+// system("xdg-open 'Visitor log book.txt'");
+#ifdef _WIN32
+                system("start 'Visitor log book.txt'");
+#else
                 system("xdg-open 'Visitor log book.txt'");
+#endif
                 break;
 
             default:
@@ -102,8 +118,15 @@ int main()
             cout << "\nPlease enter a valid option...\n";
             break;
         }
+// sleep(10);
+// system("clear");
+#ifdef _WIN32
+        Sleep(10000); // windows uses Sleep with capital S and milliseconds
+        system("cls");
+#else
         sleep(10);
         system("clear");
+#endif
     } while (userInput != 6);
     return 0;
 }
